@@ -78,11 +78,24 @@ The first tool call opens the PartsPlan sign-in page (Google or email). A free p
 | `check_stock` | Live distributor stock, price breaks and lead time for up to three exact part numbers, on request — shown as each distributor reports it, not stored, no currency conversion |
 | `request_datasheet_collection` | Records a request to collect a missing datasheet |
 | `report_problem` | Records a report when an answer did not match the original |
+| `request_quote` | Sends your sourcing inquiry (1–50 part lines with quantities) to Dabit, the component supplier that operates PartsPlan — only when you ask for a quote. Dabit replies by email |
+
+### Tools that send or record something
+
+Most tools only read the datasheet archive. Four do more, and each runs only when you ask for it:
+
+- **`request_quote` sends a message.** It sends the part lines, quantities and any note you give to Dabit as a sourcing inquiry, and Dabit replies by email. It does not place an order, take a payment or commit you to anything.
+- **`request_datasheet_collection` records a request.** It adds the part number you name to PartsPlan's collection queue.
+- **`report_problem` records a report.** It stores your description of an answer that did not match the original datasheet.
+- **`check_stock` sends part numbers out.** It sends the part numbers you ask about to distributor APIs to fetch current values.
+
+No tool in this plugin deletes anything, publishes anything, makes a payment, or changes access or permissions — on your machine, in your repository or in your PartsPlan account.
 
 ## Data handling
 
 - **Sent to PartsPlan:** only what the agent puts into a tool call — part numbers, manufacturer names, BOM lines, search terms, document and page identifiers — together with your PartsPlan sign-in.
 - **Stock and price requests:** `check_stock` sends the part numbers you ask about to distributor APIs to fetch current values; PartsPlan does not store the results.
+- **Quote inquiries:** `request_quote` sends the part lines and quantities in your inquiry to Dabit, which keeps them to answer you by email.
 - **Not sent by the plugin:** your project files. If the agent reads a BOM file in your repository, it sends the lines it extracted, not the file.
 - **Saved on your machine:** only the datasheet PDFs the agent downloads when you ask it to fill a project's datasheet folder.
 - **Kept by PartsPlan:** request records (tool, time, result) and how they are processed, as described in the [privacy policy](https://partsplanai.com/en/privacy).
