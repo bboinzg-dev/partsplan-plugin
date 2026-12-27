@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "partsplan",
+  "displayName": "PartsPlan",
+  "version": "1.4.1",
+  "description": "Find the manufacturer's datasheet for an electronic part and read the page that prints its pinout, limits, registers or curves, cited by page.",
+  "logo": "assets/logo-antigravity.png",
+  "suggestedPrompts": [
+    "Where does the TPS7A4701 datasheet give the dropout voltage at 1 A? Show the table row and page.",
+    "Find the Config register table in the ADS1115 datasheet and write the bit fields as C defines, citing the page.",
+    "Check this BOM against the manufacturer datasheets: TPS7A4701RGWR, TPS62130RGTR, ADS1148IPWR (Texas Instruments)."
+  ],
+  "author": {
+    "name": "Dabit",
+    "email": "hello@partsplanai.com",
+    "url": "https://partsplanai.com/en"
+  },
+  "homepage": "https://partsplanai.com/en/developers#antigravity",
+  "repository": "https://github.com/bboinzg-dev/partsplan-plugin",
+  "license": "MIT",
+  "keywords": [
+    "datasheet",
+    "electronic components",
+    "embedded",
+    "firmware",
+    "pcb design",
+    "circuit review",
+    "bom",
+    "hardware"
+  ]
+}
